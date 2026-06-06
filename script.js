@@ -76,6 +76,41 @@ road.position.y = 0.01;
 
 scene.add(road);
 
+
+//parede
+
+// paredes laterais
+
+const paredeEsquerda = new THREE.Mesh(
+  new THREE.BoxGeometry(0.4, 1.5, 1000),
+  new THREE.MeshLambertMaterial({
+    color: 0x888888
+  })
+);
+
+paredeEsquerda.position.set(
+  -5,
+  0.75,
+  0
+);
+
+scene.add(paredeEsquerda);
+
+const paredeDireita = new THREE.Mesh(
+  new THREE.BoxGeometry(0.4, 1.5, 1000),
+  new THREE.MeshLambertMaterial({
+    color: 0x888888
+  })
+);
+
+paredeDireita.position.set(
+  5,
+  0.75,
+  0
+);
+
+scene.add(paredeDireita);
+
 // parking area
 
 const vaga = new THREE.Mesh(
@@ -218,6 +253,7 @@ let brake = false;
 const scoreEl = document.getElementById("score");
 const hitsEl = document.getElementById("hits");
 const parkingEl = document.getElementById("parking");
+const handDebug = document.getElementById("handDebug");
 
 let score = 0;
 let hits = 0;
@@ -352,8 +388,31 @@ function onResults(results){
     targetSteer = -(px - 0.5) * 2;
 
     throttle = (0.5 - py) * 2;
-
+    
+    
     brake = pinch < 0.03;
+
+    const pxCanvas = (1 - px) * preview.width;
+    const pyCanvas = py * preview.height;
+
+    ctx.strokeStyle = "yellow";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(pxCanvas-10, pyCanvas);
+    ctx.lineTo(pxCanvas+10, pyCanvas);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(pxCanvas, pyCanvas-10);
+    ctx.lineTo(pxCanvas, pyCanvas+10);
+    ctx.stroke();
+
+    handDebug.innerHTML =
+      `X:${px.toFixed(2)} Y:${py.toFixed(2)}<br>
+       Direção:${targetSteer.toFixed(2)}<br>
+       Aceleração:${throttle.toFixed(2)}<br>
+       Freio:${brake ? "SIM" : "NÃO"}`;
+
 
   }
 
@@ -497,6 +556,32 @@ function animate(){
 
   const carBox =
     new THREE.Box3().setFromObject(carro);
+
+//parede
+    const leftWallBox =
+  new THREE.Box3().setFromObject(
+    paredeEsquerda
+  );
+
+const rightWallBox =
+  new THREE.Box3().setFromObject(
+    paredeDireita
+  );
+  if(carBox.intersectsBox(leftWallBox)){
+
+  carro.position.x += 0.15;
+
+  vel *= 0.5;
+
+}
+
+if(carBox.intersectsBox(rightWallBox)){
+
+  carro.position.x -= 0.15;
+
+  vel *= 0.5;
+
+}
 
   obstacles.forEach(o=>{
 
