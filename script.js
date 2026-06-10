@@ -46,7 +46,7 @@ sun.castShadow = true;
 
 scene.add(sun);
 
-// floor
+// chao
 
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(200,1000),
@@ -61,7 +61,7 @@ ground.receiveShadow = true;
 
 scene.add(ground);
 
-// road
+// rua
 
 const road = new THREE.Mesh(
   new THREE.PlaneGeometry(10,1000),
@@ -111,7 +111,7 @@ paredeDireita.position.set(
 
 scene.add(paredeDireita);
 
-// parking area
+// area da baliza
 
 const vaga = new THREE.Mesh(
   new THREE.PlaneGeometry(3,6),
@@ -127,7 +127,7 @@ vaga.position.set(0,0.02,80);
 
 scene.add(vaga);
 
-// parking borders
+// borda da vaga
 
 function linha(x,z,w,h){
 
@@ -149,7 +149,7 @@ linha(1.5,80,0.1,6);
 linha(0,77,3,0.1);
 linha(0,83,3,0.1);
 
-// road lines
+// linha da rua
 
 const linhas = [];
 
@@ -174,7 +174,7 @@ for(let i=0;i<80;i++){
 
 }
 
-// car
+// carro
 
 const carro = new THREE.Group();
 
@@ -204,7 +204,7 @@ cab.position.set(0,1.3,-0.2);
 
 carro.add(cab);
 
-// wheels
+// rodas
 
 const wheels = [];
 
@@ -237,7 +237,7 @@ wheel(1.1,1.35);
 wheel(-1.1,-1.35);
 wheel(1.1,-1.35);
 
-// physics
+// fisica
 
 let vel = 0;
 let angle = 0;
@@ -258,18 +258,17 @@ const handDebug = document.getElementById("handDebug");
 let score = 0;
 let hits = 0;
 
-// collectibles
+// coletaveis
 
 const coins = [];
 
 function createCoin(x,z){
 
   const coin = new THREE.Mesh(
-    new THREE.TorusGeometry(
-      0.4,
-      0.15,
-      8,
-      16
+    new THREE.BoxGeometry(
+      0.7,
+      0.7,
+      0.7
     ),
     new THREE.MeshLambertMaterial({
       color:0xffff00
@@ -291,7 +290,7 @@ createCoin(2,35);
 createCoin(0,50);
 createCoin(-1,65);
 
-// obstacles
+// obstaculos
 
 const obstacles = [];
 
@@ -470,7 +469,7 @@ function animate(){
     targetSteer - steer
   ) * 0.08;
 
-  // deadzone
+  // zona morta do volante
 
   if(Math.abs(steer) < 0.05){
 
@@ -478,7 +477,7 @@ function animate(){
 
   }
 
-  // accel
+  // aceleração
 
   if(throttle > 0.08){
 
@@ -489,7 +488,7 @@ function animate(){
 
   }
 
-  // reverse
+  // re marcha
 
   if(throttle < -0.2){
 
@@ -500,7 +499,7 @@ function animate(){
 
   }
 
-  // brake
+  // freio
 
   if(brake){
 
@@ -510,15 +509,14 @@ function animate(){
 
   vel *= 0.96;
 
-  // turn
-
+  // curva
   if(Math.abs(vel) > 0.004){
 
     angle -= steer * 0.03;
 
   }
 
-  // move
+  // movimento
 
   carro.position.x +=
     Math.sin(angle) * vel;
@@ -552,7 +550,7 @@ function animate(){
     carro.position.z
   );
 
-  // collisions
+  // colisoes
 
   const carBox =
     new THREE.Box3().setFromObject(carro);
@@ -602,7 +600,7 @@ if(carBox.intersectsBox(rightWallBox)){
 
   });
 
-  // collectibles
+  // coletaveis
 
   coins.forEach((c,index)=>{
 
